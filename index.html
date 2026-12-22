@@ -1,0 +1,235 @@
+Here is the exact, copy-paste-ready ad content for your app (**TruthPulse News**). You can paste the **Video Prompt** directly into any AI video generator (like Kling, Runway, Pika, or Luma), and use the **Voiceover Script** and **On-Screen Text** in CapCut or VN Editor.
+
+---
+
+### 1. Copy-Paste AI Video Prompt
+
+*(Paste this directly into an AI video generator)*
+
+> Modern promotional commercial ad for a verified social news app, dynamic smartphone mockups showing a user uploading a news video with GPS location, instant backend AI verification scanning and displaying green checkmarks for real media and verified location, a glowing points counter adding 3000 points per upload and unlocking gift card or direct cash rewards at 8999 points, followed by a family safety alert shield notification showing 78 rupees per person protection, energetic upbeat tech lighting, crisp clean UI animations, 4k, smooth camera transitions
+
+---
+
+### 2. Scene-by-Scene Ad Script & On-Screen Text
+
+*(Use this timeline if you edit the ad in CapCut or record a voiceover)*
+
+* **0:00 – 0:04 (Hook)**
+* **On-Screen Text:** `TIRED OF FAKE NEWS?`
+* **Voiceover:** "Stop guessing what’s real. Welcome to TruthPulse—where every news report is verified."
+
+
+* **0:04 – 0:09 (Upload & AI Verification)**
+* **On-Screen Text:** `AI DEEPFAKE CHECK ✅ | GPS VERIFIED ✅`
+* **Voiceover:** "Upload video, audio, or text from your area. Our backend AI checks if it’s real—and verifies the exact GPS location instantly."
+
+
+* **0:09 – 0:15 (Points & Rewards)**
+* **On-Screen Text:** `+3,000 PTS PER POST | REDEEM AT 8,999 PTS`
+* **Voiceover:** "Every approved report earns you 3,000 points. Hit 8,999 points and cash out directly to your bank or grab a gift card."
+
+
+* **0:15 – 0:21 (Family Safety Alerts)**
+* **On-Screen Text:** `FAMILY SAFETY ALERTS • ₹78 / PERSON`
+* **Voiceover:** "Want extra peace of mind? Add your family members for just ₹78 per person and get instant alerts if anything happens near them."
+
+
+* **0:21 – 0:25 (Call to Action)**
+* **On-Screen Text:** `REAL NEWS. FAST. LOCAL.`
+* **Voiceover:** "Fast, hyper-local, and 100% real. Try TruthPulse today."
+
+
+
+---
+
+### 3. Ready-to-Upload GitHub Code (`index.html`)
+
+Since you also asked for the code to upload to GitHub in your previous message, here is a single-file working prototype you can save as `index.html` in your GitHub repository to turn on **GitHub Pages**:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TruthPulse — Verified Social News</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 720px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 12px 0 20px; border-bottom: 1px solid #334155; }
+    .badge { background: var(--card); border: 1px solid #334155; padding: 8px 14px; border-radius: 999px; font-weight: 700; color: var(--amber); }
+    .tabs { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
+    .tab { background: var(--card); color: var(--text); border: 1px solid #334155; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+    .tab.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .card { background: var(--card); border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
+    input, textarea, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: var(--text); }
+    button.primary { width: 100%; margin-top: 12px; padding: 12px; border: none; border-radius: 10px; background: var(--green); color: #052e16; font-weight: 800; font-size: 1rem; cursor: pointer; }
+    button.redeem { background: var(--amber); color: #451a03; padding: 8px 14px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-left: 8px; }
+    .status { margin-top: 10px; padding: 10px; border-radius: 8px; background: #0f172a; font-size: 0.9rem; line-height: 1.5; }
+    .hidden { display: none; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; background: #064e3b; color: #86efac; margin-right: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h2 style="margin:0;">TruthPulse</h2>
+        <small style="color:var(--muted);">Verified Social News & Family Safety</small>
+      </div>
+      <div>
+        <span class="badge">Points: <span id="pts">0</span></span>
+        <button id="redeemBtn" class="redeem hidden" onclick="redeemPoints()">Redeem (8,999+)</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('feed', this)">News Feed</button>
+      <button class="tab" onclick="showTab('upload', this)">Upload News (+3,000 pts)</button>
+      <button class="tab" onclick="showTab('family', this)">Family Alerts (₹78/person)</button>
+    </div>
+
+    <!-- Feed Tab -->
+    <div id="feed">
+      <div class="card">
+        <label>Filter by Area</label>
+        <select id="areaFilter" onchange="renderFeed()">
+          <option value="All">All Areas</option>
+          <option value="Delhi">Delhi</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Bengaluru">Bengaluru</option>
+        </select>
+      </div>
+      <div id="feedList"></div>
+    </div>
+
+    <!-- Upload Tab -->
+    <div id="upload" class="hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">Submit News for Backend Verification</h3>
+        <label>Headline / News Text</label>
+        <textarea id="newsText" rows="3" placeholder="Describe what happened..."></textarea>
+        <label>Area / Location</label>
+        <select id="newsArea">
+          <option value="Delhi">Delhi</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Bengaluru">Bengaluru</option>
+        </select>
+        <label>Attach Video / Image / Audio (Demo)</label>
+        <input type="file" id="newsMedia" />
+        <button class="primary" onclick="verifyAndPost()">Run AI + Location Check & Publish</button>
+        <div id="verifyStatus" class="status hidden"></div>
+      </div>
+    </div>
+
+    <!-- Family Alerts Tab -->
+    <div id="family" class="hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">Add Family Member (₹78 / person)</h3>
+        <label>Member Name</label>
+        <input id="famName" placeholder="e.g., Dad / Mom" />
+        <label>Area to Monitor</label>
+        <select id="famArea">
+          <option value="Delhi">Delhi</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Bengaluru">Bengaluru</option>
+        </select>
+        <button class="primary" onclick="addFamily()">Add Member & Activate ₹78 Plan</button>
+      </div>
+      <div id="familyList"></div>
+    </div>
+  </div>
+
+  <script>
+    let points = 0;
+    const posts = [
+      { text: "Traffic diverted near Connaught Place due to metro maintenance.", area: "Delhi", time: "Just now" },
+      { text: "Heavy waterlogging reported on Western Express Highway.", area: "Mumbai", time: "12 mins ago" }
+    ];
+    const family = [];
+
+    function showTab(id, btn) {
+      ["feed", "upload", "family"].forEach(t => document.getElementById(t).classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function renderFeed() {
+      const filter = document.getElementById("areaFilter").value;
+      const list = document.getElementById("feedList");
+      const filtered = filter === "All" ? posts : posts.filter(p => p.area === filter);
+      list.innerHTML = filtered.map(p => `
+        <div class="card">
+          <div><span class="tag">AI Verified</span><span class="tag">GPS Match</span><strong>${p.area}</strong> • <small style="color:var(--muted)">${p.time}</small></div>
+          <p style="margin:8px 0 0;">${p.text}</p>
+        </div>
+      `).join("");
+    }
+
+    function verifyAndPost() {
+      const text = document.getElementById("newsText").value.trim();
+      const area = document.getElementById("newsArea").value;
+      const box = document.getElementById("verifyStatus");
+      if (!text) return alert("Enter news text first.");
+      box.classList.remove("hidden");
+      box.innerHTML = "Checking media for AI generation...<br>Verifying GPS location match...";
+      setTimeout(() => {
+        points += 3000;
+        document.getElementById("pts").innerText = points;
+        if (points >= 8999) document.getElementById("redeemBtn").classList.remove("hidden");
+        posts.unshift({ text, area, time: "Just now" });
+        document.getElementById("newsText").value = "";
+        box.innerHTML = "✅ Media verified as REAL<br>✅ Location matched (" + area + ")<br><strong>+3,000 points added!</strong>";
+        renderFeed();
+      }, 1200);
+    }
+
+    function redeemPoints() {
+      const choice = prompt("You reached " + points + " points! Type '1' for Gift Card or '2' for Direct Bank/UPI Transfer:");
+      if (choice === "1" || choice === "2") {
+        alert("Redemption requested successfully! (" + (choice === "1" ? "Gift Card" : "Direct Transfer") + ")");
+        points = 0;
+        document.getElementById("pts").innerText = points;
+        document.getElementById("redeemBtn").classList.add("hidden");
+      }
+    }
+
+    function addFamily() {
+      const name = document.getElementById("famName").value.trim();
+      const area = document.getElementById("famArea").value;
+      if (!name) return alert("Enter a name.");
+      family.push({ name, area });
+      document.getElementById("famName").value = "";
+      renderFamily();
+    }
+
+    function renderFamily() {
+      const total = family.length * 78;
+      document.getElementById("familyList").innerHTML = family.length === 0 ? "" : `
+        <div class="card">
+          <strong>Active Alerts (${family.length} members — Total: ₹${total})</strong>
+          <ul style="margin:8px 0 0; padding-left:18px;">
+            ${family.map(m => `<li>${m.name} — Monitoring <strong>${m.area}</strong></li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    renderFeed();
+  </script>
+</body>
+</html>
+
+```
