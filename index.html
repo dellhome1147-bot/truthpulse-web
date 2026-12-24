@@ -247,33 +247,21 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_AUTH_DOMAIN",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_STORAGE_BUCKET",
-      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyB14jjmvp_uLxx2DTcpqDB4NJQWplOuN68",
+      authDomain: "testing-news-36969.firebaseapp.com",
+      projectId: "testing-news-36969",
+      storageBucket: "testing-news-36969.firebasestorage.app",
+      messagingSenderId: "296937107821",
+      appId: "1:296937107821:web:5454eb81aa34b6847c2a64",
+      measurementId: "G-TH5VCX9XE3"
     };
 
-    const hasPlaceholderConfig = Object.values(firebaseConfig).some((v) =>
-      String(v).startsWith("YOUR_")
-    );
-
-    let db = null;
-    if (!hasPlaceholderConfig) {
-      const app = initializeApp(firebaseConfig);
-      db = getFirestore(app);
-    }
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
     const state = {
       points: 3000,
-      posts: [
-        {
-          text: "Sample verified civic update for testing.",
-          area: "Delhi",
-          date: "2026-12-24"
-        }
-      ],
+      posts: [],
       familyMembers: []
     };
 
