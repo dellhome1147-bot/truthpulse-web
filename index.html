@@ -1,228 +1,423 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TruthPulse - Verified Social News & Family Safety</title>
-    <style>
-        :root {
-            --bg: #0f172a;
-            --card: #1e293b;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --accent: #38bdf8;
-            --green: #22c55e;
-            --amber: #f59e0b;
-        }
-        * { box-sizing: border-box; }
-        body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; }
-        .container { max-width: 720px; margin: 0 auto; padding: 16px; }
-        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 24px; }
-        .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-        .nav-tabs button { background: none; border: none; color: var(--muted); font-size: 15px; font-weight: bold; cursor: pointer; padding: 8px 16px; border-radius: 999px; }
-        .nav-tabs button.active { background: var(--card); color: var(--accent); }
-        .post { background: var(--card); padding: 16px; border-radius: 12px; margin-bottom: 16px; position: relative; }
-        .ai-badge { display: inline-block; background: rgba(34, 197, 94, 0.2); color: var(--green); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: bold; margin-bottom: 8px; }
-        .gps-badge { display: inline-block; background: rgba(56, 189, 248, 0.2); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: bold; margin-bottom: 8px; margin-left: 8px; }
-        .post-text { font-size: 16px; margin-bottom: 8px; white-space: pre-wrap; }
-        .post-footer { color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; }
-        textarea, select, input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: var(--text); margin-bottom: 16px; font-size: 14px; }
-        button.primary { width: 100%; padding: 14px; border: none; border-radius: 8px; background: var(--green); color: #fff; font-weight: bold; font-size: 16px; cursor: pointer; }
-        button.primary:disabled { opacity: 0.6; cursor: not-allowed; }
-        .hidden { display: none; }
-        .empty-state { text-align: center; color: var(--muted); padding: 24px; background: var(--card); border-radius: 12px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TruthPulse — Verified Social News & Family Safety</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .points {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #052e16;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .primary-btn {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .feed-item {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .feed-meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    .status {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      max-width: 900px;
+      margin: 32px auto 24px;
+      padding: 0 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div>
-                <h1 style="margin: 0; font-size: 20px;">TruthPulse</h1>
-                <span style="font-size: 12px; color: var(--muted);">Verified Social News & Family Safety</span>
-            </div>
-            <div style="background: var(--card); padding: 8px 16px; border-radius: 999px; font-size: 14px;">
-                Points: <span id="user-points" style="color: var(--accent); font-weight: bold;">0</span>
-            </div>
-        </header>
-
-        <div class="nav-tabs">
-            <button class="active" onclick="showTab('feed')">News Feed</button>
-            <button onclick="showTab('upload')">Upload News (+3,000 pts)</button>
-            <button onclick="showTab('family')">Family Alerts (₹78/person)</button>
-        </div>
-
-        <div id="feed-tab" style="margin-top: 16px;">
-            <select id="filter-area" onchange="renderFeed()">
-                <option value="All Areas">All Areas</option>
-                <option value="Delhi">Delhi</option>
-                <option value="Mumbai">Mumbai</option>
-                <option value="Bangalore">Bangalore</option>
-            </select>
-            <div id="posts-container"></div>
-        </div>
-
-        <div id="upload-tab" class="hidden" style="margin-top: 16px;">
-            <label style="display: block; margin-bottom: 8px; font-weight: bold;">Submit News for Backend Verification</label>
-            <textarea id="post-text" rows="4" placeholder="Describe what happened..."></textarea>
-
-            <label style="display: block; margin-bottom: 8px; font-weight: bold;">Area / Location</label>
-            <select id="post-area">
-                <option value="Delhi">Delhi</option>
-                <option value="Mumbai">Mumbai</option>
-                <option value="Bangalore">Bangalore</option>
-            </select>
-
-            <button id="publish-btn" class="primary" onclick="verifyAndPost()">Run AI + Location Check & Publish</button>
-        </div>
-
-        <div id="family-tab" class="hidden" style="margin-top: 16px;">
-            <h2>Family Safety Alerts</h2>
-            <p>Activate real-time location and emergency broadcasting for registered family members.</p>
-            <button class="primary" onclick="addFamily()">Enable Family Shield (₹78/month)</button>
-        </div>
+  <header>
+    <div class="brand">
+      <h1>TruthPulse</h1>
+      <p>Verified Social News &amp; Family Safety</p>
     </div>
+    <div class="points" id="pointsDisplay">Points: 3000</div>
+  </header>
 
-    <script type="module">
-        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
-        import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+  <nav aria-label="Primary sections">
+    <button type="button" class="tab-btn active" data-tab="feedTab">News Feed</button>
+    <button type="button" class="tab-btn" data-tab="uploadTab">Upload News (+3,000 pts)</button>
+    <button type="button" class="tab-btn" data-tab="alertsTab">Family Alerts (₹79/person)</button>
+  </nav>
 
-        // REPLACE these placeholders with your real config from Firebase Console
-        const firebaseConfig = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_PROJECT_ID.appspot.com",
-            messagingSenderId: "YOUR_SENDER_ID",
-            appId: "YOUR_APP_ID"
-        };
+  <main>
+    <section id="feedTab" class="panel active">
+      <h2>News Feed</h2>
+      <label for="areaFilter">Area / Location Filter</label>
+      <select id="areaFilter">
+        <option value="All Areas">All Areas</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Bangalore">Bangalore</option>
+      </select>
+      <div id="feedList"></div>
+    </section>
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+    <section id="uploadTab" class="panel">
+      <h2>Submit News for Backend Verification</h2>
+      <label for="newsText">Headline / Details</label>
+      <textarea id="newsText" rows="4" placeholder="Describe what happened..."></textarea>
 
-        let posts = [];
-        let points = 3000;
+      <label for="newsArea">Area / Location</label>
+      <select id="newsArea">
+        <option value="Delhi">Delhi</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Bangalore">Bangalore</option>
+      </select>
 
-        document.getElementById('user-points').innerText = points;
+      <label for="newsDate">Date</label>
+      <input id="newsDate" type="date" />
 
-        function showTab(tabName) {
-            document.getElementById('feed-tab').classList.add('hidden');
-            document.getElementById('upload-tab').classList.add('hidden');
-            document.getElementById('family-tab').classList.add('hidden');
-            document.querySelectorAll('.nav-tabs button').forEach(btn => btn.classList.remove('active'));
+      <button type="button" class="primary-btn" id="publishNewsBtn">
+        Run AI + Location Check &amp; Publish
+      </button>
+      <div class="status" id="uploadStatus"></div>
+    </section>
 
-            if (tabName === 'feed') {
-                document.getElementById('feed-tab').classList.remove('hidden');
-                document.querySelectorAll('.nav-tabs button')[0].classList.add('active');
-            } else if (tabName === 'upload') {
-                document.getElementById('upload-tab').classList.remove('hidden');
-                document.querySelectorAll('.nav-tabs button')[1].classList.add('active');
-            } else if (tabName === 'family') {
-                document.getElementById('family-tab').classList.remove('hidden');
-                document.querySelectorAll('.nav-tabs button')[2].classList.add('active');
-            }
+    <section id="alertsTab" class="panel">
+      <h2>Family Safety Alerts</h2>
+      <p>Activate real-time location and emergency broadcasting for registered family members.</p>
+
+      <label for="familyMemberInput">Add Family Member (Name or Phone)</label>
+      <input id="familyMemberInput" type="text" placeholder="e.g. Tejas Rathi" />
+      <button type="button" class="primary-btn" id="addFamilyBtn">Add Family Member</button>
+      <ul id="familyList"></ul>
+
+      <button type="button" class="primary-btn" id="enableShieldBtn">
+        Enable Family Shield (₹79/month)
+      </button>
+      <div class="status" id="alertStatus"></div>
+    </section>
+  </main>
+
+  <footer id="siteFooter">TruthPulse — Community Safety Portal</footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_AUTH_DOMAIN",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_STORAGE_BUCKET",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const hasPlaceholderConfig = Object.values(firebaseConfig).some((v) =>
+      String(v).startsWith("YOUR_")
+    );
+
+    let db = null;
+    if (!hasPlaceholderConfig) {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+    }
+
+    const state = {
+      points: 3000,
+      posts: [
+        {
+          text: "Sample verified civic update for testing.",
+          area: "Delhi",
+          date: "2026-12-24"
         }
+      ],
+      familyMembers: []
+    };
 
-        function escapeHTML(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
+    const pointsDisplay = document.getElementById("pointsDisplay");
+    const areaFilter = document.getElementById("areaFilter");
+    const feedList = document.getElementById("feedList");
+    const uploadStatus = document.getElementById("uploadStatus");
+    const alertStatus = document.getElementById("alertStatus");
+    const familyList = document.getElementById("familyList");
+
+    function setActiveTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+    }
+
+    function renderPoints() {
+      pointsDisplay.textContent = `Points: ${state.points}`;
+    }
+
+    function renderFeed() {
+      const selectedArea = areaFilter.value;
+      const filtered =
+        selectedArea === "All Areas"
+          ? state.posts
+          : state.posts.filter((post) => post.area === selectedArea);
+
+      feedList.innerHTML = "";
+      if (filtered.length === 0) {
+        feedList.innerHTML = '<p class="status">No posts for this area yet.</p>';
+        return;
+      }
+
+      filtered.forEach((post) => {
+        const div = document.createElement("div");
+        div.className = "feed-item";
+
+        const body = document.createElement("div");
+        body.textContent = post.text;
+
+        const meta = document.createElement("div");
+        meta.className = "feed-meta";
+        meta.textContent = `${post.area} • ${post.date || "Today"}`;
+
+        div.append(body, meta);
+        feedList.appendChild(div);
+      });
+    }
+
+    function renderFamily() {
+      familyList.innerHTML = "";
+      state.familyMembers.forEach((member) => {
+        const li = document.createElement("li");
+        li.textContent = member;
+        familyList.appendChild(li);
+      });
+    }
+
+    async function loadPostsFromCloud() {
+      if (!db) return;
+      try {
+        const q = query(collection(db, "news_posts"), orderBy("createdAt", "desc"));
+        const snap = await getDocs(q);
+        const cloudPosts = snap.docs.map((doc) => doc.data());
+        if (cloudPosts.length > 0) {
+          state.posts = cloudPosts;
+          renderFeed();
         }
+      } catch (error) {
+        console.error("Failed to load posts:", error);
+      }
+    }
 
-        function renderFeed() {
-            const container = document.getElementById('posts-container');
-            container.innerHTML = '';
-            const selectedArea = document.getElementById('filter-area').value;
+    async function publishNews() {
+      const textInput = document.getElementById("newsText");
+      const areaInput = document.getElementById("newsArea");
+      const dateInput = document.getElementById("newsDate");
 
-            const filteredPosts = selectedArea === 'All Areas'
-                ? posts
-                : posts.filter(p => p.area === selectedArea);
+      const text = textInput.value.trim();
+      if (!text) {
+        uploadStatus.textContent = "Please enter news details before publishing.";
+        return;
+      }
 
-            if (filteredPosts.length === 0) {
-                container.innerHTML = `<div class="empty-state">No posts found for ${escapeHTML(selectedArea)}.</div>`;
-                return;
-            }
+      const post = {
+        text,
+        area: areaInput.value,
+        date: dateInput.value || new Date().toISOString().slice(0, 10)
+      };
 
-            filteredPosts.forEach(post => {
-                const div = document.createElement('div');
-                div.className = 'post';
-                div.innerHTML = `
-                    <div>
-                        <span class="ai-badge">AI Verified</span>
-                        <span class="gps-badge">GPS Match: ${escapeHTML(post.area || 'Unknown')}</span>
-                    </div>
-                    <div class="post-text">${escapeHTML(post.text || '')}</div>
-                    <div class="post-footer">
-                        <span>${escapeHTML(post.area || 'India')}</span>
-                        <span>${escapeHTML(post.time || 'Recently')}</span>
-                    </div>
-                `;
-                container.appendChild(div);
-            });
+      state.posts.unshift(post);
+      state.points += 3000;
+      renderPoints();
+      renderFeed();
+      textInput.value = "";
+      uploadStatus.textContent = "Published locally.";
+
+      if (db) {
+        try {
+          await addDoc(collection(db, "news_posts"), {
+            ...post,
+            createdAt: serverTimestamp()
+          });
+          uploadStatus.textContent = "Published and synced to Firestore.";
+        } catch (error) {
+          console.error("Firestore publish error:", error);
+          uploadStatus.textContent = `Sync failed: ${error.message}`;
         }
+      }
+    }
 
-        async function verifyAndPost() {
-            const textInput = document.getElementById('post-text');
-            const text = textInput.value.trim();
-            const area = document.getElementById('post-area').value;
-            const btn = document.getElementById('publish-btn');
+    function addFamilyMember() {
+      const input = document.getElementById("familyMemberInput");
+      const name = input.value.trim();
+      if (!name) {
+        alertStatus.textContent = "Enter a family member name or phone first.";
+        return;
+      }
+      state.familyMembers.push(name);
+      input.value = "";
+      renderFamily();
+      alertStatus.textContent = `Added ${name}.`;
+    }
 
-            if (!text) {
-                alert("Please describe the incident.");
-                return;
-            }
+    function enableFamilyShield() {
+      alertStatus.textContent = `Family Shield active for ${state.familyMembers.length} member(s).`;
+    }
 
-            btn.disabled = true;
-            btn.innerText = "Publishing...";
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+    });
 
-            try {
-                await addDoc(collection(db, "posts"), {
-                    text: text,
-                    area: area,
-                    time: new Date().toLocaleString(),
-                    timestamp: serverTimestamp()
-                });
+    areaFilter.addEventListener("change", renderFeed);
+    document.getElementById("publishNewsBtn").addEventListener("click", publishNews);
+    document.getElementById("addFamilyBtn").addEventListener("click", addFamilyMember);
+    document.getElementById("enableShieldBtn").addEventListener("click", enableFamilyShield);
 
-                textInput.value = '';
-                points += 3000;
-                document.getElementById('user-points').innerText = points;
-
-                await loadPostsFromCloud();
-                showTab('feed');
-            } catch (error) {
-                console.error("Error saving post:", error);
-                alert("Failed to save post to cloud: " + error.message);
-            } finally {
-                btn.disabled = false;
-                btn.innerText = "Run AI + Location Check & Publish";
-            }
-        }
-
-        async function loadPostsFromCloud() {
-            try {
-                const q = query(collection(db, "posts"), orderBy("timestamp", "desc"));
-                const querySnapshot = await getDocs(q);
-                posts = [];
-                querySnapshot.forEach((doc) => {
-                    posts.push(doc.data());
-                });
-                renderFeed();
-            } catch (error) {
-                console.error("Error loading posts:", error);
-                document.getElementById('posts-container').innerHTML =
-                    `<div class="empty-state">Error loading posts: ${escapeHTML(error.message)}</div>`;
-            }
-        }
-
-        function addFamily() {
-            alert("Family Shield activated! (₹78/person/month)");
-        }
-
-        window.showTab = showTab;
-        window.renderFeed = renderFeed;
-        window.verifyAndPost = verifyAndPost;
-        window.addFamily = addFamily;
-
-        loadPostsFromCloud();
-    </script>
+    renderPoints();
+    renderFeed();
+    renderFamily();
+    loadPostsFromCloud();
+  </script>
 </body>
 </html>
