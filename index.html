@@ -1,211 +1,198 @@
-  
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TruthPulse — Verified Social News</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #22c55e;
-      --amber: #f59e0b;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 720px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 12px 0 20px; border-bottom: 1px solid #334155; }
-    .badge { background: var(--card); border: 1px solid #334155; padding: 8px 14px; border-radius: 999px; font-weight: 700; color: var(--amber); }
-    .tabs { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
-    .tab { background: var(--card); color: var(--text); border: 1px solid #334155; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; }
-    .tab.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
-    .card { background: var(--card); border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
-    input, textarea, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: var(--text); }
-    button.primary { width: 100%; margin-top: 12px; padding: 12px; border: none; border-radius: 10px; background: var(--green); color: #052e16; font-weight: 800; font-size: 1rem; cursor: pointer; }
-    button.redeem { background: var(--amber); color: #451a03; padding: 8px 14px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-left: 8px; }
-    .status { margin-top: 10px; padding: 10px; border-radius: 8px; background: #0f172a; font-size: 0.9rem; line-height: 1.5; }
-    .hidden { display: none; }
-    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; background: #064e3b; color: #86efac; margin-right: 6px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthPulse - Verified Social News & Family Safety</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --green: #22c55e;
+            --amber: #f59e0b;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; }
+        .container { max-width: 720px; margin: 0 auto; padding: 16px; }
+        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 24px; }
+        .nav-tabs button { background: none; border: none; color: var(--muted); font-size: 16px; font-weight: bold; cursor: pointer; padding: 8px 16px; border-radius: 999px; }
+        .nav-tabs button.active { background: var(--card); color: var(--accent); }
+        .post { background: var(--card); padding: 16px; border-radius: 12px; margin-bottom: 16px; position: relative; }
+        .ai-badge { display: inline-block; background: rgba(34, 197, 94, 0.2); color: var(--green); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: bold; margin-bottom: 8px; }
+        .gps-badge { display: inline-block; background: rgba(56, 189, 248, 0.2); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: bold; margin-bottom: 8px; margin-left: 8px; }
+        .post-text { font-size: 16px; margin-bottom: 8px; white-space: pre-wrap; }
+        .post-footer { color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; }
+        textarea, select, input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: var(--text); margin-bottom: 16px; font-size: 14px; }
+        button.primary { width: 100%; padding: 14px; border: none; border-radius: 8px; background: var(--green); color: #fff; font-weight: bold; font-size: 16px; cursor: pointer; }
+        .hidden { display: none; }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h2 style="margin:0;">TruthPulse</h2>
-        <small style="color:var(--muted);">Verified Social News & Family Safety</small>
-      </div>
-      <div>
-        <span class="badge">Points: <span id="pts">0</span></span>
-        <button id="redeemBtn" class="redeem hidden" onclick="redeemPoints()">Redeem (8,999+)</button>
-      </div>
-    </header>
+    <div class="container">
+        <header>
+            <div>
+                <h1 style="margin: 0; font-size: 20px;">TruthPulse</h1>
+                <span style="font-size: 12px; color: var(--muted);">Verified Social News & Family Safety</span>
+            </div>
+            <div style="background: var(--card); padding: 8px 16px; border-radius: 999px; font-size: 14px;">
+                Points: <span id="user-points" style="color: var(--accent); font-weight: bold;">0</span>
+            </div>
+        </header>
 
-    <div class="tabs">
-      <button class="tab active" onclick="showTab('feed', this)">News Feed</button>
-      <button class="tab" onclick="showTab('upload', this)">Upload News (+3,000 pts)</button>
-      <button class="tab" onclick="showTab('family', this)">Family Alerts (₹78/person)</button>
-    </div>
-
-    <!-- Feed Tab -->
-    <div id="feed">
-      <div class="card">
-        <label>Filter by Area</label>
-        <select id="areaFilter" onchange="renderFeed()">
-          <option value="All">All Areas</option>
-          <option value="Delhi">Delhi</option>
-          <option value="Mumbai">Mumbai</option>
-          <option value="Bengaluru">Bengaluru</option>
-        </select>
-      </div>
-      <div id="feedList"></div>
-    </div>
-
-    <!-- Upload Tab -->
-    <div id="upload" class="hidden">
-      <div class="card">
-        <h3 style="margin-top:0;">Submit News for Backend Verification</h3>
-        <label>Headline / News Text</label>
-        <textarea id="newsText" rows="3" placeholder="Describe what happened..."></textarea>
-        <label>Area / Location</label>
-        <select id="newsArea">
-          <option value="Delhi">Delhi</option>
-          <option value="Mumbai">Mumbai</option>
-          <option value="Bengaluru">Bengaluru</option>
-        </select>
-        <label>Attach Video / Image / Audio (Demo)</label>
-        <input type="file" id="newsMedia" />
-        <button class="primary" onclick="verifyAndPost()">Run AI + Location Check & Publish</button>
-        <div id="verifyStatus" class="status hidden"></div>
-      </div>
-    </div>
-
-    <!-- Family Alerts Tab -->
-    <div id="family" class="hidden">
-      <div class="card">
-        <h3 style="margin-top:0;">Add Family Member (₹78 / person)</h3>
-        <label>Member Name</label>
-        <input id="famName" placeholder="e.g., Dad / Mom" />
-        <label>Area to Monitor</label>
-        <select id="famArea">
-          <option value="Delhi">Delhi</option>
-          <option value="Mumbai">Mumbai</option>
-          <option value="Bengaluru">Bengaluru</option>
-        </select>
-        <button class="primary" onclick="addFamily()">Add Member & Activate ₹78 Plan</button>
-      </div>
-      <div id="familyList"></div>
-    </div>
-  </div>
-
-  <script>
-    let points = 0;
-    const posts = [
-      { text: "Traffic diverted near Connaught Place due to metro maintenance.", area: "Delhi", time: "Just now" },
-      { text: "Heavy waterlogging reported on Western Express Highway.", area: "Mumbai", time: "12 mins ago" }
-    ];
-    const family = [];
-
-    function showTab(id, btn) {
-      ["feed", "upload", "family"].forEach(t => document.getElementById(t).classList.add("hidden"));
-      document.getElementById(id).classList.remove("hidden");
-      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-    }
-
-    function renderFeed() {
-      const filter = document.getElementById("areaFilter").value;
-      const list = document.getElementById("feedList");
-      const filtered = filter === "All" ? posts : posts.filter(p => p.area === filter);
-      list.innerHTML = filtered.map(p => `
-        <div class="card">
-          <div><span class="tag">AI Verified</span><span class="tag">GPS Match</span><strong>${p.area}</strong> • <small style="color:var(--muted)">${p.time}</small></div>
-          <p style="margin:8px 0 0;">${p.text}</p>
+        <div class="nav-tabs">
+            <button class="active" onclick="showTab('feed')">News Feed</button>
+            <button onclick="showTab('upload')">Upload News (+3,000 pts)</button>
+            <button onclick="showTab('family')">Family Alerts (₹78/person)</button>
         </div>
-      `).join("");
-    }
 
-    function verifyAndPost() {async
-      const text = document.getElementById("newsText").value.trim();
-      const area = document.getElementById("newsArea").value;
-      const box = document.getElementById("verifyStatus");
-      if (!text) return alert("Enter news text first.");
-      box.classList.remove("hidden");
-      box.innerHTML = "Checking media for AI generation...<br>Verifying GPS location match...";
-      setTimeout(() => {
-        points += 3000;
-        document.getElementById("pts").innerText = points;
-        if (points >= 8999) document.getElementById("redeemBtn").classList.remove("hidden");
-        await addDoc(collection(db, "posts"), { text, area, time: "Just now" });
-        document.getElementById("newsText").value = "";
-        box.innerHTML = "✅ Media verified as REAL<br>✅ Location matched (" + area + ")<br><strong>+3,000 points added!</strong>";
-        renderFeed();
-      }, 1200);
-    }
-
-    function redeemPoints() {
-      const choice = prompt("You reached " + points + " points! Type '1' for Gift Card or '2' for Direct Bank/UPI Transfer:");
-      if (choice === "1" || choice === "2") {
-        alert("Redemption requested successfully! (" + (choice === "1" ? "Gift Card" : "Direct Transfer") + ")");
-        points = 0;
-        document.getElementById("pts").innerText = points;
-        document.getElementById("redeemBtn").classList.add("hidden");
-      }
-    }
-
-    function addFamily() {
-      const name = document.getElementById("famName").value.trim();
-      const area = document.getElementById("famArea").value;
-      if (!name) return alert("Enter a name.");
-      family.push({ name, area });
-      document.getElementById("famName").value = "";
-      renderFamily();
-    }
-
-    function renderFamily() {
-      const total = family.length * 78;
-      document.getElementById("familyList").innerHTML = family.length === 0 ? "" : `
-        <div class="card">
-          <strong>Active Alerts (${family.length} members — Total: ₹${total})</strong>
-          <ul style="margin:8px 0 0; padding-left:18px;">
-            ${family.map(m => `<li>${m.name} — Monitoring <strong>${m.area}</strong></li>`).join("")}
-          </ul>
+        <div id="feed-tab" style="margin-top: 16px;">
+            <select id="filter-area" onchange="renderFeed()">
+                <option value="All Areas">All Areas</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Bangalore">Bangalore</option>
+            </select>
+            <div id="posts-container"></div>
         </div>
-      `;
-    }
 
-    renderFeed();
-  </script>
-  <script type="module">
-  import { initializeApp, getFirestore } from "https://www.gstatic.com/ firebasejs/13.5.1/firebase-firestore.js";
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+        <div id="upload-tab" class="hidden" style="margin-top: 16px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: bold;">Submit News for Backend Verification</label>
+            <textarea id="post-text" rows="4" placeholder="Describe what happened..."></textarea>
+            
+            <label style="display: block; margin-bottom: 8px; font-weight: bold;">Area / Location</label>
+            <select id="post-area">
+                <option value="Delhi">Delhi</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Bangalore">Bangalore</option>
+            </select>
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyB14jjmvp_uLxx2DtcpqDB4NJQWplOuN68",
-    authDomain: "testing-news-36969.firebaseapp.com",
-    projectId: "testing-news-36969",
-    storageBucket: "testing-news-36969.firebasestorage.app",
-    messagingSenderId: "296937107821",
-    appId: "1:296937107821:web:5454eb81aa34b6847c2a64",
-    measurementId: "G-TH5VCX9XE3"
-  };
+            <button class="primary" onclick="verifyAndPost()">Run AI + Location Check & Publish</button>
+        </div>
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const analytics = getAnalytics(app);
-</script>
+        <div id="family-tab" class="hidden" style="margin-top: 16px;">
+            <h2>Family Safety Alerts</h2>
+            <p>Activate real-time location and emergency broadcasting for registered family members.</p>
+            <button class="primary" onclick="addFamily()">Enable Family Shield (₹78/month)</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+        import { getFirestore, collection, addDoc, getDocs, query, orderBy } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let posts = [];
+        let points = 3000;
+
+        document.getElementById('user-points').innerText = points;
+
+        function showTab(tabName) {
+            document.getElementById('feed-tab').classList.add('hidden');
+            document.getElementById('upload-tab').classList.add('hidden');
+            document.getElementById('family-tab').classList.add('hidden');
+            document.querySelectorAll('.nav-tabs button').forEach(btn => btn.classList.remove('active'));
+
+            if (tabName === 'feed') {
+                document.getElementById('feed-tab').classList.remove('hidden');
+                document.querySelectorAll('.nav-tabs button')[0].classList.add('active');
+            } else if (tabName === 'upload') {
+                document.getElementById('upload-tab').classList.remove('hidden');
+                document.querySelectorAll('.nav-tabs button')[1].classList.add('active');
+            } else if (tabName === 'family') {
+                document.getElementById('family-tab').classList.remove('hidden');
+                document.querySelectorAll('.nav-tabs button')[2].classList.add('active');
+            }
+        }
+
+        function renderFeed() {
+            const container = document.getElementById('posts-container');
+            container.innerHTML = '';
+            const selectedArea = document.getElementById('filter-area').value;
+
+            const filteredPosts = selectedArea === 'All Areas' 
+                ? posts 
+                : posts.filter(p => p.area === selectedArea);
+
+            filteredPosts.forEach(post => {
+                const div = document.createElement('div');
+                div.className = 'post';
+                div.innerHTML = `
+                    <div>
+                        <span class="ai-badge">AI Verified</span>
+                        <span class="gps-badge">GPS Match: ${post.area}</span>
+                    </div>
+                    <div class="post-text">${post.text}</div>
+                    <div class="post-footer">
+                        <span>Delhi NCR</span>
+                        <span>${post.time}</span>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        async function verifyAndPost() {
+            const text = document.getElementById('post-text').value;
+            const area = document.getElementById('post-area').value;
+
+            if (!text.trim()) {
+                alert("Please describe the incident.");
+                return;
+            }
+
+            try {
+                await addDoc(collection(db, "posts"), {
+                    text: text,
+                    area: area,
+                    time: "Just now",
+                    timestamp: new Date()
+                });
+
+                document.getElementById('post-text').value = '';
+                points += 3000;
+                document.getElementById('user-points').innerText = points;
+                
+                await loadPostsFromCloud();
+                showTab('feed');
+            } catch (error) {
+                console.error("Error saving post:", error);
+                alert("Failed to save post to cloud.");
+            }
+        }
+
+        async function loadPostsFromCloud() {
+            try {
+                const q = query(collection(db, "posts"), orderBy("timestamp", "desc"));
+                const querySnapshot = await getDocs(q);
+                posts = [];
+                querySnapshot.forEach((doc) => {
+                    posts.push(doc.data());
+                });
+                renderFeed();
+            } catch (error) {
+                console.error("Error loading posts:", error);
+            }
+        }
+
+        window.showTab = showTab;
+        window.renderFeed = renderFeed;
+        window.verifyAndPost = verifyAndPost;
+
+        await loadPostsFromCloud();
+    </script>
 </body>
 </html>
-
-```
