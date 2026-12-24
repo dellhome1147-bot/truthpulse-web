@@ -1,4 +1,4 @@
-
+  
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -130,7 +130,7 @@
       `).join("");
     }
 
-    function verifyAndPost() {
+    function verifyAndPost() {async
       const text = document.getElementById("newsText").value.trim();
       const area = document.getElementById("newsArea").value;
       const box = document.getElementById("verifyStatus");
@@ -141,7 +141,7 @@
         points += 3000;
         document.getElementById("pts").innerText = points;
         if (points >= 8999) document.getElementById("redeemBtn").classList.remove("hidden");
-        posts.unshift({ text, area, time: "Just now" });
+        await addDoc(collection(db, "posts"), { text, area, time: "Just now" });
         document.getElementById("newsText").value = "";
         box.innerHTML = "✅ Media verified as REAL<br>✅ Location matched (" + area + ")<br><strong>+3,000 points added!</strong>";
         renderFeed();
