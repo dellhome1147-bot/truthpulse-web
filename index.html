@@ -1,251 +1,175 @@
+Here's the full `index.html`. In your GitHub repo, open `index.html`, tap the pencil icon, select all the old code, paste this in its place and click **Commit changes**.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TruthPulse — Verified Social News & Family Safety</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TruthPulse — Community News &amp; Family Safety</title>
+  <meta name="description" content="Share and read local community reports, and send your location to family in an emergency.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2322c55e'/%3E%3Cpath d='M4 17h6l3-8 6 15 3-7h6' fill='none' stroke='%23052e16' stroke-width='3'/%3E%3C/svg%3E">
   <style>
-    :root {
-      --bg: #0f172a;
-      --panel: #111827;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #22c55e;
-      --accent-hover: #16a34a;
-      --border: #334155;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 24px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 1.25rem;
-    }
-
-    .brand p {
-      margin: 2px 0 0;
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-
-    .points {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 12px 24px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tab-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #052e16;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    main {
-      max-width: 900px;
-      margin: 24px auto;
-      padding: 0 20px;
-    }
-
-    .panel {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    label {
-      display: block;
-      margin-top: 12px;
-      margin-bottom: 6px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
-    .primary-btn {
-      margin-top: 16px;
-      padding: 12px 18px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #052e16;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .primary-btn:hover {
-      background: var(--accent-hover);
-    }
-
-    .feed-item {
-      padding: 14px;
-      border-radius: 10px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      margin-top: 12px;
-    }
-
-    .feed-meta {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 6px;
-    }
-
-    .status {
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    footer {
-      max-width: 900px;
-      margin: 32px auto 24px;
-      padding: 0 20px;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
+    :root { --bg:#0b1220; --panel:#111a2e; --card:#17223a; --text:#f1f5f9; --muted:#9fb0c7; --accent:#22c55e; --on-accent:#052e16; --border:#2a3956; --warn:#fbbf24; --danger:#dc2626; }
+    :root[data-theme="light"] { --bg:#f4f6fb; --panel:#ffffff; --card:#ffffff; --text:#0f172a; --muted:#52627a; --border:#d8dfeb; --warn:#92400e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:920px; margin:0 auto; padding:0 16px; }
+    header { background:var(--panel); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:5; }
+    .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-top:12px; padding-bottom:10px; }
+    h1 { margin:0; font-size:1.3rem; }
+    h2 { margin:0 0 12px; font-size:1.2rem; }
+    h3 { margin:24px 0 8px; font-size:1rem; }
+    .muted, .status { color:var(--muted); font-size:.875rem; }
+    .brand p { margin:0; }
+    .actions, .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    button, .btn { font:inherit; font-size:.9rem; min-height:40px; padding:7px 14px; border-radius:9px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+    button:hover, .btn:hover { border-color:var(--accent); }
+    button:disabled { opacity:.55; cursor:wait; }
+    :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+    .primary { background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:700; }
+    .danger { background:var(--danger); border-color:var(--danger); color:#fff; font-weight:700; }
+    nav { display:flex; gap:8px; overflow-x:auto; padding-bottom:12px; }
+    nav button { white-space:nowrap; }
+    nav button[aria-selected="true"] { background:var(--accent); color:var(--on-accent); border-color:var(--accent); font-weight:700; }
+    main { padding-top:20px; min-height:60vh; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    [hidden] { display:none !important; }
+    label { display:block; margin:12px 0 5px; color:var(--muted); font-size:.875rem; }
+    input, select, textarea { width:100%; font:inherit; padding:10px 12px; border-radius:9px; border:1px solid var(--border); background:var(--panel); color:var(--text); }
+    .filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0 12px; }
+    .post { padding:14px; border:1px solid var(--border); border-radius:11px; margin-top:12px; background:var(--panel); }
+    .post p { margin:8px 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .badge { display:inline-block; padding:1px 9px; margin-right:6px; border-radius:99px; border:1px solid var(--border); font-size:.75rem; }
+    .badge.warn { color:var(--warn); border-color:var(--warn); }
+    .notice { border-left:4px solid var(--warn); padding:8px 12px; margin:12px 0; background:var(--panel); border-radius:6px; }
+    ul.family { list-style:none; padding:0; }
+    ul.family li { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
+    dialog { width:min(440px,calc(100% - 32px)); border:1px solid var(--border); border-radius:16px; background:var(--card); color:var(--text); padding:22px; }
+    dialog::backdrop { background:rgba(0,0,0,.65); }
+    dialog .row { justify-content:flex-end; margin-top:16px; }
+    #toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); width:max-content; max-width:calc(100% - 32px); background:var(--text); color:var(--bg); padding:10px 16px; border-radius:10px; z-index:10; }
+    #toast:empty { display:none; }
+    footer { padding-top:24px; padding-bottom:32px; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <h1>TruthPulse</h1>
-      <p>Verified Social News &amp; Family Safety</p>
+    <div class="wrap top">
+      <div class="brand">
+        <h1>TruthPulse</h1>
+        <p class="muted">Community News &amp; Family Safety</p>
+      </div>
+      <div class="actions">
+        <span class="badge" id="pointsDisplay"></span>
+        <button type="button" id="themeBtn">Light mode</button>
+        <button type="button" class="danger" id="sosBtn">SOS</button>
+      </div>
     </div>
-    <div class="points" id="pointsDisplay">Points: 3000</div>
+    <nav class="wrap" role="tablist" aria-label="Primary sections">
+      <button type="button" role="tab" id="t-feed" aria-controls="feedTab" data-tab="feedTab">News Feed</button>
+      <button type="button" role="tab" id="t-upload" aria-controls="uploadTab" data-tab="uploadTab">Submit News (+3,000 pts)</button>
+      <button type="button" role="tab" id="t-alerts" aria-controls="alertsTab" data-tab="alertsTab">Family Safety</button>
+    </nav>
   </header>
 
-  <nav aria-label="Primary sections">
-    <button type="button" class="tab-btn active" data-tab="feedTab">News Feed</button>
-    <button type="button" class="tab-btn" data-tab="uploadTab">Upload News (+3,000 pts)</button>
-    <button type="button" class="tab-btn" data-tab="alertsTab">Family Alerts (₹79/person)</button>
-  </nav>
-
-  <main>
-    <section id="feedTab" class="panel active">
+  <main class="wrap">
+    <section id="feedTab" class="panel" role="tabpanel" aria-labelledby="t-feed">
       <h2>News Feed</h2>
-      <label for="areaFilter">Area / Location Filter</label>
-      <select id="areaFilter">
-        <option value="All Areas">All Areas</option>
-        <option value="Delhi">Delhi</option>
-        <option value="Mumbai">Mumbai</option>
-        <option value="Bangalore">Bangalore</option>
-      </select>
+      <div class="notice muted">Reports are posted by users and are <strong>not yet verified</strong>. Check with an official source before acting or forwarding.</div>
+      <div class="filters">
+        <div><label for="searchInput">Search</label><input id="searchInput" type="search" placeholder="Search reports"></div>
+        <div><label for="areaFilter">Area</label><select id="areaFilter"></select></div>
+        <div><label for="categoryFilter">Category</label><select id="categoryFilter"></select></div>
+        <div><label for="sortSelect">Sort</label><select id="sortSelect"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <label style="margin:0"><input type="checkbox" id="savedOnly" style="width:auto"> Saved only</label>
+        <button type="button" id="refreshBtn">Refresh</button>
+        <span class="status" id="feedStatus" role="status"></span>
+      </div>
       <div id="feedList"></div>
     </section>
 
-    <section id="uploadTab" class="panel">
-      <h2>Submit News for Backend Verification</h2>
-      <label for="newsText">Headline / Details</label>
-      <textarea id="newsText" rows="4" placeholder="Describe what happened..."></textarea>
-
-      <label for="newsArea">Area / Location</label>
-      <select id="newsArea">
-        <option value="Delhi">Delhi</option>
-        <option value="Mumbai">Mumbai</option>
-        <option value="Bangalore">Bangalore</option>
-      </select>
-
-      <label for="newsDate">Date</label>
-      <input id="newsDate" type="date" />
-
-      <button type="button" class="primary-btn" id="publishNewsBtn">
-        Run AI + Location Check &amp; Publish
-      </button>
-      <div class="status" id="uploadStatus"></div>
+    <section id="uploadTab" class="panel" role="tabpanel" aria-labelledby="t-upload" hidden>
+      <h2>Submit a Report</h2>
+      <form id="newsForm">
+        <label for="newsText">Headline / details</label>
+        <textarea id="newsText" rows="5" minlength="20" maxlength="1000" required placeholder="What happened, where, and how do you know?"></textarea>
+        <div class="muted" id="charCount"></div>
+        <div class="filters">
+          <div><label for="newsArea">Area</label><select id="newsArea"></select></div>
+          <div><label for="newsCategory">Category</label><select id="newsCategory"></select></div>
+          <div><label for="newsDate">Date of event</label><input id="newsDate" type="date" required></div>
+        </div>
+        <p><button type="submit" class="primary" id="publishBtn">Review &amp; Publish</button></p>
+        <div class="status" id="uploadStatus" role="status"></div>
+      </form>
     </section>
 
-    <section id="alertsTab" class="panel">
-      <h2>Family Safety Alerts</h2>
-      <p>Activate real-time location and emergency broadcasting for registered family members.</p>
+    <section id="alertsTab" class="panel" role="tabpanel" aria-labelledby="t-alerts" hidden>
+      <h2>Family Safety</h2>
+      <div class="notice">Automatic alerts are <strong>not available yet</strong>. Nothing is sent unless you send it yourself. In an emergency, call <a href="tel:112" style="color:inherit"><strong>112</strong></a>.</div>
 
-      <label for="familyMemberInput">Add Family Member (Name or Phone)</label>
-      <input id="familyMemberInput" type="text" placeholder="e.g. Tejas Rathi" />
-      <button type="button" class="primary-btn" id="addFamilyBtn">Add Family Member</button>
-      <ul id="familyList"></ul>
+      <h3>My family contacts</h3>
+      <form id="familyForm">
+        <label for="memberName">Name</label>
+        <input id="memberName" maxlength="50" required>
+        <label for="memberPhone">10-digit mobile number</label>
+        <input id="memberPhone" type="tel" inputmode="numeric" maxlength="15" required>
+        <p><button type="submit" class="primary">Add contact</button></p>
+      </form>
+      <p class="muted">Contacts are saved only in this browser.</p>
+      <ul class="family" id="familyList"></ul>
 
-      <button type="button" class="primary-btn" id="enableShieldBtn">
-        Enable Family Shield (₹79/month)
-      </button>
-      <div class="status" id="alertStatus"></div>
+      <h3>Emergency helplines (India)</h3>
+      <div class="row">
+        <a class="btn" href="tel:112">Emergency 112</a>
+        <a class="btn" href="tel:181">Women 181</a>
+        <a class="btn" href="tel:1098">Child 1098</a>
+        <a class="btn" href="tel:1930">Cyber fraud 1930</a>
+      </div>
+
+      <h3>Family Shield (planned, ₹79 per person per month)</h3>
+      <p class="muted">Live location and automatic emergency broadcasts. You will not be charged: there is nothing to buy yet.</p>
     </section>
   </main>
 
-  <footer id="siteFooter">TruthPulse — Community Safety Portal</footer>
+  <footer class="wrap muted">© <span id="year"></span> TruthPulse · <button type="button" id="aboutBtn">About &amp; privacy</button></footer>
+
+  <dialog id="welcomeDialog" aria-labelledby="welcomeTitle">
+    <h2 id="welcomeTitle">Welcome to TruthPulse</h2>
+    <p>Read and share local reports, and send your location to family when you need help.</p>
+    <ul>
+      <li>Reports are public and not yet verified.</li>
+      <li>Don't post phone numbers, addresses or accusations against named people.</li>
+      <li>Contacts, saved posts and points stay in this browser.</li>
+    </ul>
+    <form method="dialog" class="row"><button class="primary">Got it</button></form>
+  </dialog>
+
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Publish this report?</h2>
+    <p class="muted">It will be public. Publish only what you know to be true.</p>
+    <p id="preview" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
+    <form method="dialog" class="row">
+      <button value="cancel">Edit</button>
+      <button value="ok" class="primary">Publish</button>
+    </form>
+  </dialog>
+
+  <dialog id="sosDialog" aria-labelledby="sosTitle">
+    <h2 id="sosTitle">Emergency</h2>
+    <p><a class="btn danger" href="tel:112">Call 112</a></p>
+    <p class="status" id="locationStatus" role="status"></p>
+    <div id="sosLinks" class="row" style="justify-content:flex-start"></div>
+    <form method="dialog" class="row"><button>Close</button></form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      getDocs,
-      query,
-      orderBy,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
     const firebaseConfig = {
       apiKey: "AIzaSyB14jjmvp_uLxx2DTcpqDB4NJQWplOuN68",
       authDomain: "testing-news-36969.firebaseapp.com",
@@ -255,157 +179,292 @@
       appId: "1:296937107821:web:5454eb81aa34b6847c2a64",
       measurementId: "G-TH5VCX9XE3"
     };
+    const AREAS = ["Delhi", "Mumbai", "Bangalore"];
+    const CATEGORIES = ["General", "Traffic", "Crime", "Weather", "Civic", "Health"];
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    const state = {
-      points: 3000,
-      posts: [],
-      familyMembers: []
+    const $ = (id) => document.getElementById(id);
+    const store = {
+      get(key, fallback) {
+        try { return JSON.parse(localStorage.getItem("tp_" + key)) ?? fallback; } catch { return fallback; }
+      },
+      set(key, value) {
+        try { localStorage.setItem("tp_" + key, JSON.stringify(value)); } catch {}
+      }
     };
 
-    const pointsDisplay = document.getElementById("pointsDisplay");
-    const areaFilter = document.getElementById("areaFilter");
-    const feedList = document.getElementById("feedList");
-    const uploadStatus = document.getElementById("uploadStatus");
-    const alertStatus = document.getElementById("alertStatus");
-    const familyList = document.getElementById("familyList");
+    let posts = [];
+    let fire = null;
+    let points = store.get("points", 3000);
+    let family = store.get("family", []);
+    const saved = new Set(store.get("saved", []));
+    const hidden = new Set(store.get("hidden", []));
 
-    function setActiveTab(tabId) {
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tabId);
-      });
-      document.querySelectorAll(".panel").forEach((panel) => {
-        panel.classList.toggle("active", panel.id === tabId);
-      });
+    function el(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+    function button(text, onClick) {
+      const b = el("button", text);
+      b.type = "button";
+      b.addEventListener("click", onClick);
+      return b;
+    }
+    let toastTimer;
+    function toast(message) {
+      $("toast").textContent = message;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { $("toast").textContent = ""; }, 3500);
+    }
+    function today() {
+      const d = new Date();
+      d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      return d.toISOString().slice(0, 10);
+    }
+    function fill(select, values, allLabel) {
+      if (allLabel) select.add(new Option(allLabel, ""));
+      values.forEach((v) => select.add(new Option(v, v)));
     }
 
-    function renderPoints() {
-      pointsDisplay.textContent = `Points: ${state.points}`;
-    }
-
-    function renderFeed() {
-      const selectedArea = areaFilter.value;
-      const filtered =
-        selectedArea === "All Areas"
-          ? state.posts
-          : state.posts.filter((post) => post.area === selectedArea);
-
-      feedList.innerHTML = "";
-      if (filtered.length === 0) {
-        feedList.innerHTML = '<p class="status">No posts for this area yet.</p>';
-        return;
-      }
-
-      filtered.forEach((post) => {
-        const div = document.createElement("div");
-        div.className = "feed-item";
-
-        const body = document.createElement("div");
-        body.textContent = post.text;
-
-        const meta = document.createElement("div");
-        meta.className = "feed-meta";
-        meta.textContent = `${post.area} • ${post.date || "Today"}`;
-
-        div.append(body, meta);
-        feedList.appendChild(div);
+    /* Tabs */
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function showTab(id) {
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === id;
+        t.setAttribute("aria-selected", on);
+        t.tabIndex = on ? 0 : -1;
+        $(t.dataset.tab).hidden = !on;
       });
     }
-
-    function renderFamily() {
-      familyList.innerHTML = "";
-      state.familyMembers.forEach((member) => {
-        const li = document.createElement("li");
-        li.textContent = member;
-        familyList.appendChild(li);
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => showTab(t.dataset.tab));
+      t.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        next.focus();
+        next.click();
       });
-    }
-
-    async function loadPostsFromCloud() {
-      if (!db) return;
-      try {
-        const q = query(collection(db, "news_posts"), orderBy("createdAt", "desc"));
-        const snap = await getDocs(q);
-        const cloudPosts = snap.docs.map((doc) => doc.data());
-        if (cloudPosts.length > 0) {
-          state.posts = cloudPosts;
-          renderFeed();
-        }
-      } catch (error) {
-        console.error("Failed to load posts:", error);
-      }
-    }
-
-    async function publishNews() {
-      const textInput = document.getElementById("newsText");
-      const areaInput = document.getElementById("newsArea");
-      const dateInput = document.getElementById("newsDate");
-
-      const text = textInput.value.trim();
-      if (!text) {
-        uploadStatus.textContent = "Please enter news details before publishing.";
-        return;
-      }
-
-      const post = {
-        text,
-        area: areaInput.value,
-        date: dateInput.value || new Date().toISOString().slice(0, 10)
-      };
-
-      state.posts.unshift(post);
-      state.points += 3000;
-      renderPoints();
-      renderFeed();
-      textInput.value = "";
-      uploadStatus.textContent = "Published locally.";
-
-      if (db) {
-        try {
-          await addDoc(collection(db, "news_posts"), {
-            ...post,
-            createdAt: serverTimestamp()
-          });
-          uploadStatus.textContent = "Published and synced to Firestore.";
-        } catch (error) {
-          console.error("Firestore publish error:", error);
-          uploadStatus.textContent = `Sync failed: ${error.message}`;
-        }
-      }
-    }
-
-    function addFamilyMember() {
-      const input = document.getElementById("familyMemberInput");
-      const name = input.value.trim();
-      if (!name) {
-        alertStatus.textContent = "Enter a family member name or phone first.";
-        return;
-      }
-      state.familyMembers.push(name);
-      input.value = "";
-      renderFamily();
-      alertStatus.textContent = `Added ${name}.`;
-    }
-
-    function enableFamilyShield() {
-      alertStatus.textContent = `Family Shield active for ${state.familyMembers.length} member(s).`;
-    }
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
     });
 
-    areaFilter.addEventListener("change", renderFeed);
-    document.getElementById("publishNewsBtn").addEventListener("click", publishNews);
-    document.getElementById("addFamilyBtn").addEventListener("click", addFamilyMember);
-    document.getElementById("enableShieldBtn").addEventListener("click", enableFamilyShield);
+    /* Feed */
+    function renderPoints() { $("pointsDisplay").textContent = `Points: ${points.toLocaleString("en-IN")}`; }
 
+    function renderFeed() {
+      const q = $("searchInput").value.trim().toLowerCase();
+      const area = $("areaFilter").value;
+      const category = $("categoryFilter").value;
+      const list = posts.filter((p) =>
+        !hidden.has(p.id) &&
+        (!area || p.area === area) &&
+        (!category || (p.category || "General") === category) &&
+        (!$("savedOnly").checked || saved.has(p.id)) &&
+        String(p.text || "").toLowerCase().includes(q));
+      if ($("sortSelect").value === "old") list.reverse();
+
+      $("feedList").replaceChildren();
+      if (!list.length) {
+        $("feedList").append(el("p", "No reports match.", "status"));
+        return;
+      }
+      list.forEach((p) => {
+        const card = el("article", "", "post");
+        const tags = el("div");
+        tags.append(el("span", "Unverified", "badge warn"), el("span", p.category || "General", "badge"),
+          el("span", `${p.area} • ${p.date || "Date not given"}`, "muted"));
+        const actions = el("div", "", "row");
+        actions.append(
+          button(saved.has(p.id) ? "Saved ✓" : "Save", () => {
+            saved.has(p.id) ? saved.delete(p.id) : saved.add(p.id);
+            store.set("saved", [...saved]);
+            renderFeed();
+          }),
+          button("Share", () => share(`Unverified report (${p.area}, ${p.date}): ${p.text}\n${location.origin}${location.pathname}`)),
+          button("Hide", () => {
+            hidden.add(p.id);
+            store.set("hidden", [...hidden]);
+            renderFeed();
+            toast("Hidden on this device only.");
+          }));
+        card.append(tags, el("p", p.text), actions);
+        $("feedList").append(card);
+      });
+    }
+
+    async function share(text) {
+      try {
+        if (navigator.share) await navigator.share({ text });
+        else { await navigator.clipboard.writeText(text); toast("Copied to clipboard."); }
+      } catch (e) {
+        if (e.name !== "AbortError") toast("Could not share.");
+      }
+    }
+
+    /* Firebase is loaded on demand so the page still works if it fails */
+    async function connect() {
+      if (fire) return fire;
+      const base = "https://www.gstatic.com/firebasejs/10.12.2/";
+      const [appMod, fs] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-firestore.js")]);
+      fire = { fs, db: fs.getFirestore(appMod.initializeApp(firebaseConfig)) };
+      return fire;
+    }
+
+    async function loadPosts() {
+      $("refreshBtn").disabled = true;
+      $("feedStatus").textContent = "Loading reports…";
+      try {
+        const { fs, db } = await connect();
+        const snap = await fs.getDocs(fs.query(fs.collection(db, "news_posts"), fs.orderBy("createdAt", "desc"), fs.limit(100)));
+        posts = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+        $("feedStatus").textContent = snap.metadata.fromCache ? "Offline: the list may be incomplete." : "";
+      } catch (e) {
+        console.error(e);
+        $("feedStatus").textContent = "Could not load reports. Check your connection and tap Refresh.";
+      }
+      $("refreshBtn").disabled = false;
+      renderFeed();
+    }
+
+    /* Submit */
+    function updateCount() { $("charCount").textContent = `${$("newsText").value.length}/1000 (minimum 20)`; }
+    $("newsText").addEventListener("input", () => { store.set("draft", $("newsText").value); updateCount(); });
+
+    $("newsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = $("newsText").value.trim();
+      if (text.length < 20) { $("uploadStatus").textContent = "Please write at least 20 characters."; return; }
+      if (posts.some((p) => String(p.text).trim().toLowerCase() === text.toLowerCase())) {
+        $("uploadStatus").textContent = "This report has already been posted.";
+        return;
+      }
+      $("preview").textContent = text;
+      $("confirmDialog").returnValue = "";
+      $("confirmDialog").showModal();
+    });
+
+    $("confirmDialog").addEventListener("close", async () => {
+      if ($("confirmDialog").returnValue !== "ok") return;
+      if (!navigator.onLine) { $("uploadStatus").textContent = "You are offline. Your draft is saved."; return; }
+      const post = {
+        text: $("newsText").value.trim(),
+        area: $("newsArea").value,
+        category: $("newsCategory").value,
+        date: $("newsDate").value
+      };
+      $("publishBtn").disabled = true;
+      $("uploadStatus").textContent = "Publishing…";
+      const slow = setTimeout(() => { $("uploadStatus").textContent = "Still sending. Please don't close or resubmit."; }, 8000);
+      try {
+        const { fs, db } = await connect();
+        const ref = await fs.addDoc(fs.collection(db, "news_posts"), { ...post, createdAt: fs.serverTimestamp() });
+        posts.unshift({ ...post, id: ref.id });
+        points += 3000;
+        store.set("points", points);
+        store.set("draft", "");
+        $("newsText").value = "";
+        updateCount();
+        renderPoints();
+        renderFeed();
+        $("uploadStatus").textContent = "";
+        toast("Published. +3,000 points.");
+        showTab("feedTab");
+      } catch (error) {
+        console.error(error);
+        $("uploadStatus").textContent = "Not published. Your draft is saved, so you can try again.";
+      } finally {
+        clearTimeout(slow);
+        $("publishBtn").disabled = false;
+      }
+    });
+
+    /* Family */
+    function renderFamily() {
+      $("familyList").replaceChildren();
+      family.forEach((m, i) => {
+        const li = el("li");
+        li.append(el("span", `${m.name} · ${m.phone}`), button("Remove", () => {
+          family.splice(i, 1);
+          store.set("family", family);
+          renderFamily();
+        }));
+        $("familyList").append(li);
+      });
+    }
+    $("familyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("memberName").value.trim();
+      const phone = $("memberPhone").value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+      if (!name || !/^[6-9]\d{9}$/.test(phone)) return toast("Enter a name and a valid 10-digit mobile number.");
+      if (family.some((m) => m.phone === phone)) return toast("That number is already added.");
+      family.push({ name, phone });
+      store.set("family", family);
+      e.target.reset();
+      renderFamily();
+      toast("Contact added.");
+    });
+
+    /* SOS */
+    function sosLinks(message) {
+      $("sosLinks").replaceChildren();
+      const add = (label, href) => {
+        const a = el("a", label, "btn");
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noopener";
+        $("sosLinks").append(a);
+      };
+      const text = encodeURIComponent(message);
+      family.forEach((m) => {
+        add(`WhatsApp ${m.name}`, `https://wa.me/91${m.phone}?text=${text}`);
+        add(`SMS ${m.name}`, `sms:+91${m.phone}?body=${text}`);
+      });
+      $("sosLinks").append(button("Share message", () => share(message)));
+    }
+    $("sosBtn").addEventListener("click", () => {
+      const help = "I need help. Please call me.";
+      sosLinks(help);
+      $("sosDialog").showModal();
+      const hint = family.length ? "" : " Add family contacts to message them directly.";
+      if (!navigator.geolocation) { $("locationStatus").textContent = "Location is not available." + hint; return; }
+      $("locationStatus").textContent = "Finding your location… you can send without it." + hint;
+      navigator.geolocation.getCurrentPosition(({ coords }) => {
+        sosLinks(`${help} My location: https://maps.google.com/?q=${coords.latitude},${coords.longitude}`);
+        $("locationStatus").textContent = `Location added (accurate to about ${Math.round(coords.accuracy)} m).` + hint;
+      }, () => {
+        $("locationStatus").textContent = "Could not get your location. The message will not include it." + hint;
+      }, { enableHighAccuracy: true, timeout: 10000 });
+    });
+
+    /* Theme and start-up */
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      $("themeBtn").textContent = theme === "light" ? "Dark mode" : "Light mode";
+      store.set("theme", theme);
+    }
+    $("themeBtn").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"));
+    $("aboutBtn").addEventListener("click", () => $("welcomeDialog").showModal());
+    $("welcomeDialog").addEventListener("close", () => store.set("welcomed", true));
+
+    fill($("areaFilter"), AREAS, "All areas");
+    fill($("categoryFilter"), CATEGORIES, "All categories");
+    fill($("newsArea"), AREAS);
+    fill($("newsCategory"), CATEGORIES);
+    ["searchInput", "areaFilter", "categoryFilter", "sortSelect", "savedOnly"].forEach((id) => $(id).addEventListener("input", renderFeed));
+    $("refreshBtn").addEventListener("click", loadPosts);
+    $("newsDate").max = $("newsDate").value = today();
+    $("newsText").value = store.get("draft", "");
+    $("year").textContent = new Date().getFullYear();
+    setTheme(store.get("theme", "dark"));
+    showTab("feedTab");
+    updateCount();
     renderPoints();
-    renderFeed();
     renderFamily();
-    loadPostsFromCloud();
+    if (!store.get("welcomed", false)) $("welcomeDialog").showModal();
+    loadPosts();
   </script>
 </body>
 </html>
+```
+
+After a minute or two, refresh your site and publish one test report to check that it saves.
