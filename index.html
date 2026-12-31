@@ -1,6 +1,3 @@
-Here's the full `index.html`. In your GitHub repo, open `index.html`, tap the pencil icon, select all the old code, paste this in its place and click **Commit changes**.
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,14 +49,46 @@ Here's the full `index.html`. In your GitHub repo, open `index.html`, tap the pe
     #toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); width:max-content; max-width:calc(100% - 32px); background:var(--text); color:var(--bg); padding:10px 16px; border-radius:10px; z-index:10; }
     #toast:empty { display:none; }
     footer { padding-top:24px; padding-bottom:32px; }
+
+    /* Layout */
+    body { background-image:radial-gradient(900px 420px at 50% -80px,rgba(34,197,94,.14),transparent); background-repeat:no-repeat; }
+    .wrap { max-width:1100px; }
+    header { backdrop-filter:blur(10px); }
+    .brand { display:flex; gap:10px; align-items:center; }
+    .logo { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg,#4ade80,#0ea5e9); color:#04111f; font-weight:800; }
+    .hero { margin-top:20px; padding:24px; border-radius:18px; background:linear-gradient(120deg,#14532d,#0c4a6e); color:#fff; }
+    .hero h2 { font-size:clamp(1.3rem,4vw,2rem); margin:0 0 6px; }
+    .hero p { margin:0 0 14px; opacity:.9; }
+    .layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:20px; align-items:start; }
+    .layout > div { min-width:0; }
+    aside { display:grid; gap:16px; margin-top:20px; position:sticky; top:132px; }
+    .panel, .side { border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,.18); }
+    .side { background:var(--card); border:1px solid var(--border); padding:18px; }
+    .side h3 { margin:0 0 8px; }
+    progress { width:100%; height:12px; accent-color:var(--accent); }
+    .post { padding:16px; border-radius:14px; transition:transform .15s,border-color .15s; }
+    .post:hover { transform:translateY(-2px); border-color:var(--accent); }
+    .photo { display:block; width:100%; padding:0; margin:8px 0 12px; border-radius:12px; overflow:hidden; cursor:zoom-in; }
+    .photo img { width:100%; max-height:380px; object-fit:cover; display:block; }
+    .thumb { max-width:100%; max-height:220px; border-radius:12px; display:block; margin:8px 0; }
+    #photoDialog { width:min(900px,calc(100% - 24px)); padding:12px; }
+    #photoDialog img { max-width:100%; max-height:75vh; display:block; margin:auto; }
+    #winDialog { text-align:center; border:2px solid var(--accent); }
+    #fireworks { position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; }
+    .trophy { font-size:3.5rem; }
+    @media (max-width:820px) { .layout { grid-template-columns:1fr; } aside { margin-top:0; position:static; } }
+    @media (prefers-reduced-motion:reduce) { .post { transition:none; } .post:hover { transform:none; } }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap top">
       <div class="brand">
-        <h1>TruthPulse</h1>
-        <p class="muted">Community News &amp; Family Safety</p>
+        <span class="logo" aria-hidden="true">TP</span>
+        <div>
+          <h1>TruthPulse</h1>
+          <p class="muted">Community News &amp; Family Safety</p>
+        </div>
       </div>
       <div class="actions">
         <span class="badge" id="pointsDisplay"></span>
@@ -75,6 +104,14 @@ Here's the full `index.html`. In your GitHub repo, open `index.html`, tap the pe
   </header>
 
   <main class="wrap">
+    <div class="layout">
+    <div>
+    <div class="hero">
+      <h2>What's happening around you?</h2>
+      <p>Share local reports with photos and keep your family close.</p>
+      <button type="button" class="primary" id="heroBtn">Post a report</button>
+    </div>
+    <br>
     <section id="feedTab" class="panel" role="tabpanel" aria-labelledby="t-feed">
       <h2>News Feed</h2>
       <div class="notice muted">Reports are posted by users and are <strong>not yet verified</strong>. Check with an official source before acting or forwarding.</div>
@@ -98,6 +135,10 @@ Here's the full `index.html`. In your GitHub repo, open `index.html`, tap the pe
         <label for="newsText">Headline / details</label>
         <textarea id="newsText" rows="5" minlength="20" maxlength="1000" required placeholder="What happened, where, and how do you know?"></textarea>
         <div class="muted" id="charCount"></div>
+        <label for="newsImage">Photo (optional)</label>
+        <input id="newsImage" type="file" accept="image/*">
+        <img id="imagePreview" class="thumb" alt="Selected photo" hidden>
+        <button type="button" id="removeImage" hidden>Remove photo</button>
         <div class="filters">
           <div><label for="newsArea">Area</label><select id="newsArea"></select></div>
           <div><label for="newsCategory">Category</label><select id="newsCategory"></select></div>
@@ -134,6 +175,19 @@ Here's the full `index.html`. In your GitHub repo, open `index.html`, tap the pe
       <h3>Family Shield (planned, ₹79 per person per month)</h3>
       <p class="muted">Live location and automatic emergency broadcasts. You will not be charged: there is nothing to buy yet.</p>
     </section>
+    </div>
+    <aside>
+      <div class="side">
+        <h3>Your reward goal</h3>
+        <progress id="goalBar" max="8999" value="0" aria-label="Points towards milestone"></progress>
+        <p class="muted" id="goalText"></p>
+      </div>
+      <div class="side">
+        <h3>Posting tips</h3>
+        <p class="muted">Say where and when. Use your own photos. Don't show faces, number plates or anything private without permission.</p>
+      </div>
+    </aside>
+    </div>
   </main>
 
   <footer class="wrap muted">© <span id="year"></span> TruthPulse · <button type="button" id="aboutBtn">About &amp; privacy</button></footer>
@@ -153,6 +207,7 @@ Here's the full `index.html`. In your GitHub repo, open `index.html`, tap the pe
     <h2 id="confirmTitle">Publish this report?</h2>
     <p class="muted">It will be public. Publish only what you know to be true.</p>
     <p id="preview" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
+    <img id="confirmImage" class="thumb" alt="Photo to publish" hidden>
     <form method="dialog" class="row">
       <button value="cancel">Edit</button>
       <button value="ok" class="primary">Publish</button>
@@ -165,6 +220,19 @@ Here's the full `index.html`. In your GitHub repo, open `index.html`, tap the pe
     <p class="status" id="locationStatus" role="status"></p>
     <div id="sosLinks" class="row" style="justify-content:flex-start"></div>
     <form method="dialog" class="row"><button>Close</button></form>
+  </dialog>
+
+  <dialog id="photoDialog" aria-label="Photo">
+    <img id="bigPhoto" alt="Report photo">
+    <form method="dialog" class="row"><button>Close</button></form>
+  </dialog>
+
+  <dialog id="winDialog" aria-labelledby="winTitle">
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <div class="trophy" aria-hidden="true">🏆</div>
+    <h2 id="winTitle">Congratulations!</h2>
+    <p>You crossed <strong>8,999 points</strong>. Thank you for keeping your community informed.</p>
+    <form method="dialog" class="row" style="justify-content:center"><button class="primary">Continue</button></form>
   </dialog>
 
   <div id="toast" role="status"></div>
@@ -249,7 +317,89 @@ Here's the full `index.html`. In your GitHub repo, open `index.html`, tap the pe
     });
 
     /* Feed */
-    function renderPoints() { $("pointsDisplay").textContent = `Points: ${points.toLocaleString("en-IN")}`; }
+    const GOAL = 8999;
+    function renderPoints() {
+      $("pointsDisplay").textContent = `Points: ${points.toLocaleString("en-IN")}`;
+      $("goalBar").value = Math.min(points, GOAL);
+      $("goalText").textContent = points >= GOAL ? "Milestone reached 🎉" : `${(GOAL - points).toLocaleString("en-IN")} points to go`;
+    }
+
+    /* Milestone pop-up with fireworks */
+    function celebrate() {
+      if (points < GOAL || store.get("celebrated", false) || $("welcomeDialog").open) return;
+      store.set("celebrated", true);
+      $("winDialog").showModal();
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const canvas = $("fireworks");
+      const ctx = canvas.getContext("2d");
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      let sparks = [];
+      let frame = 0;
+      (function draw() {
+        if (!$("winDialog").open) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (frame < 240 && frame % 22 === 0) {
+          const x = canvas.width * (0.15 + Math.random() * 0.7);
+          const y = canvas.height * (0.1 + Math.random() * 0.4);
+          const hue = Math.random() * 360;
+          for (let i = 0; i < 70; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 1 + Math.random() * 4;
+            sparks.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 70, hue });
+          }
+        }
+        sparks = sparks.filter((p) => p.life-- > 0);
+        sparks.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.05;
+          ctx.globalAlpha = p.life / 70;
+          ctx.fillStyle = `hsl(${p.hue} 100% 60%)`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        if (++frame < 320) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      })();
+    }
+
+    /* Photos: resized in the browser (this also removes GPS data) */
+    let photo = "";
+    const isPhoto = (v) => typeof v === "string" && v.startsWith("data:image/jpeg;base64,");
+    function setPhoto(data) {
+      photo = data;
+      ["imagePreview", "confirmImage"].forEach((id) => {
+        $(id).hidden = !data;
+        if (data) $(id).src = data; else $(id).removeAttribute("src");
+      });
+      $("removeImage").hidden = !data;
+      if (!data) $("newsImage").value = "";
+    }
+    async function shrink(file) {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        for (let size = 1000; size >= 400; size -= 200) {
+          const scale = Math.min(1, size / Math.max(img.width, img.height));
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const data = canvas.toDataURL("image/jpeg", 0.7);
+          if (data.length <= 200000) return data;
+        }
+        throw new Error("Photo too large");
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
 
     function renderFeed() {
       const q = $("searchInput").value.trim().toLowerCase();
@@ -287,7 +437,19 @@ Here's the full `index.html`. In your GitHub repo, open `index.html`, tap the pe
             renderFeed();
             toast("Hidden on this device only.");
           }));
-        card.append(tags, el("p", p.text), actions);
+        card.append(tags, el("p", p.text));
+        if (isPhoto(p.image)) {
+          const open = button("", () => { $("bigPhoto").src = p.image; $("photoDialog").showModal(); });
+          open.className = "photo";
+          open.setAttribute("aria-label", "View photo");
+          const img = el("img");
+          img.src = p.image;
+          img.alt = "Photo attached to report";
+          img.loading = "lazy";
+          open.append(img);
+          card.append(open);
+        }
+        card.append(actions);
         $("feedList").append(card);
       });
     }
@@ -315,7 +477,7 @@ Here's the full `index.html`. In your GitHub repo, open `index.html`, tap the pe
       $("feedStatus").textContent = "Loading reports…";
       try {
         const { fs, db } = await connect();
-        const snap = await fs.getDocs(fs.query(fs.collection(db, "news_posts"), fs.orderBy("createdAt", "desc"), fs.limit(100)));
+        const snap = await fs.getDocs(fs.query(fs.collection(db, "news_posts"), fs.orderBy("createdAt", "desc"), fs.limit(30)));
         posts = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
         $("feedStatus").textContent = snap.metadata.fromCache ? "Offline: the list may be incomplete." : "";
       } catch (e) {
@@ -352,6 +514,7 @@ Here's the full `index.html`. In your GitHub repo, open `index.html`, tap the pe
         category: $("newsCategory").value,
         date: $("newsDate").value
       };
+      if (photo) post.image = photo;
       $("publishBtn").disabled = true;
       $("uploadStatus").textContent = "Publishing…";
       const slow = setTimeout(() => { $("uploadStatus").textContent = "Still sending. Please don't close or resubmit."; }, 8000);
@@ -363,12 +526,14 @@ Here's the full `index.html`. In your GitHub repo, open `index.html`, tap the pe
         store.set("points", points);
         store.set("draft", "");
         $("newsText").value = "";
+        setPhoto("");
         updateCount();
         renderPoints();
         renderFeed();
         $("uploadStatus").textContent = "";
         toast("Published. +3,000 points.");
         showTab("feedTab");
+        celebrate();
       } catch (error) {
         console.error(error);
         $("uploadStatus").textContent = "Not published. Your draft is saved, so you can try again.";
@@ -444,7 +609,23 @@ Here's the full `index.html`. In your GitHub repo, open `index.html`, tap the pe
     }
     $("themeBtn").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"));
     $("aboutBtn").addEventListener("click", () => $("welcomeDialog").showModal());
-    $("welcomeDialog").addEventListener("close", () => store.set("welcomed", true));
+    $("welcomeDialog").addEventListener("close", () => { store.set("welcomed", true); celebrate(); });
+    $("heroBtn").addEventListener("click", () => { showTab("uploadTab"); $("newsText").focus(); });
+    $("removeImage").addEventListener("click", () => setPhoto(""));
+    $("newsImage").addEventListener("change", async () => {
+      const file = $("newsImage").files[0];
+      if (!file) return setPhoto("");
+      $("publishBtn").disabled = true;
+      $("uploadStatus").textContent = "Preparing photo…";
+      try {
+        setPhoto(await shrink(file));
+        $("uploadStatus").textContent = "";
+      } catch {
+        setPhoto("");
+        $("uploadStatus").textContent = "Could not use that photo. Try a JPG or PNG.";
+      }
+      $("publishBtn").disabled = false;
+    });
 
     fill($("areaFilter"), AREAS, "All areas");
     fill($("categoryFilter"), CATEGORIES, "All categories");
@@ -461,10 +642,8 @@ Here's the full `index.html`. In your GitHub repo, open `index.html`, tap the pe
     renderPoints();
     renderFamily();
     if (!store.get("welcomed", false)) $("welcomeDialog").showModal();
+    celebrate();
     loadPosts();
   </script>
 </body>
 </html>
-```
-
-After a minute or two, refresh your site and publish one test report to check that it saves.
