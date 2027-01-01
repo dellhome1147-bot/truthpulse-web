@@ -1,0 +1,28 @@
+{
+  "allowedDomains": [
+    "bbc.co.uk",
+    "bbc.com"
+  ],
+  "feeds": [
+    {
+      "source": "BBC News",
+      "category": "Daily",
+      "url": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml"
+    },
+    {
+      "source": "BBC Business",
+      "category": "Business",
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml"
+    },
+    {
+      "source": "BBC Economy",
+      "category": "Economy",
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml"
+    },
+    {
+      "source": "BBC Sport",
+      "category": "Sports",
+      "url": "https://feeds.bbci.co.uk/sport/rss.xml"
+    }
+  ]
+}
