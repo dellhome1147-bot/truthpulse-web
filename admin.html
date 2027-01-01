@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TruthPulse Admin — News Review</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,Arial,sans-serif;background:#101318;color:#f3f4f6}
+*{box-sizing:border-box}body{margin:0;padding:28px;max-width:1100px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:28px}p{color:#aeb6c2;line-height:1.5}
+.panel,.item{background:#1b2028;border:1px solid #343b46;border-radius:14px;padding:18px;margin:16px 0}
+input,button,textarea{font:inherit;border-radius:9px;padding:11px;border:1px solid #46505e;background:#11161d;color:#fff}
+input{display:block;width:100%;margin:10px 0}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:#e5a52d;color:#171717;border:0;font-weight:700}.reject{border-color:#a64b4b;color:#ffb5b5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.meta{font-size:13px;color:#9ba6b5}
+#status{white-space:pre-wrap;color:#f3c76b}.hidden{display:none}.item h3{margin:8px 0}.item a{color:#91c8ff;overflow-wrap:anywhere}
+label{display:block;margin-top:10px;color:#cbd5e1}
+</style>
+</head>
+<body>
+<header><h1>TruthPulse Admin</h1><button id="logout" class="hidden">Sign out</button></header>
+<p>Review automatically collected candidates. A publisher source is not proof by itself: verify the claim before approving.</p>
+<section id="login" class="panel">
+<h2>Administrator sign in</h2>
+<form id="loginForm"><label>Email</label><input id="email" type="email" autocomplete="username" required><label>Password</label><input id="password" type="password" autocomplete="current-password" required><button class="primary">Sign in</button></form>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel"><button id="refresh" class="primary">Refresh review queue</button> <span id="count"></span></div>
+<div id="queue"></div>
+</section>
+<p id="status" role="status"></p>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,query,where,orderBy,limit,getDocs,doc,runTransaction,serverTimestamp,addDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const config={apiKey:"AIzaSyB14jjmvp_uLxx2DTcpqDB4NJQWplOuN68",authDomain:"testing-news-36969.firebaseapp.com",projectId:"testing-news-36969",storageBucket:"testing-news-36969.firebasestorage.app",messagingSenderId:"296937107821",appId:"1:296937107821:web:5454eb81aa34b6847c2a64",measurementId:"G-TH5VCX9XE3"};
+const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);let currentUser=null;
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("status").textContent="Signing in…";try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(err){$("status").textContent=err.message}});
+$("logout").addEventListener("click",()=>signOut(auth));
+onAuthStateChanged(auth,async user=>{currentUser=user;if(!user){$("login").classList.remove("hidden");$("dashboard").classList.add("hidden");$("logout").classList.add("hidden");return}
+const token=await user.getIdTokenResult(true);if(token.claims.admin!==true){$("status").textContent="This account is signed in but does not have the admin permission. Ask the project owner to assign the admin claim.";await signOut(auth);return}
+$("login").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logout").classList.remove("hidden");await loadQueue()});
+$("refresh").addEventListener("click",loadQueue);
+async function loadQueue(){ $("status").textContent="Loading candidates…";$("queue").replaceChildren();try{
+const snap=await getDocs(query(collection(db,"review_queue"),where("status","==","pending"),orderBy("collectedAt","desc"),limit(100)));
+$("count").textContent=snap.size+" pending";if(!snap.size){$("queue").textContent="No pending candidates. The scheduled collector may not have run yet."; }
+for(const d of snap.docs)renderItem(d.id,d.data());$("status").textContent="";
+}catch(e){$("status").textContent="Could not load queue: "+e.message}}
+function renderItem(id,data){const card=document.createElement("article");card.className="item";
+const title=document.createElement("h3");title.textContent=data.title||"Untitled";card.append(title);
+const meta=document.createElement("div");meta.className="meta";meta.textContent=(data.source||"Source")+" · "+(data.category||"Daily")+" · "+(data.sourceHost||"");card.append(meta);
+const desc=document.createElement("p");desc.textContent=data.description||"No summary supplied.";card.append(desc);
+const link=document.createElement("a");link.href=data.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open original source";card.append(link);
+const note=document.createElement("textarea");note.placeholder="Optional editor note";note.maxLength=500;note.style.width="100%";note.style.marginTop="12px";card.append(note);
+const actions=document.createElement("div");actions.className="actions";
+const approve=document.createElement("button");approve.className="primary";approve.textContent="Approve as verified";
+const reject=document.createElement("button");reject.className="reject";reject.textContent="Reject";
+approve.addEventListener("click",()=>review(id,data,"approve",note.value,card,approve,reject));
+reject.addEventListener("click",()=>review(id,data,"reject",note.value,card,approve,reject));
+actions.append(approve,reject);card.append(actions);$("queue").append(card)}
+async function review(id,data,decision,note,card,...buttons){if(!confirm(decision==="approve"?"Approve this article for public Verified News? Only do this after checking the claim and source.":"Reject this candidate?"))return;buttons.forEach(b=>b.disabled=true);
+try{const candidate=doc(db,"review_queue",id);await runTransaction(db,async tx=>{const latest=await tx.get(candidate);if(!latest.exists()||latest.data().status!=="pending")throw new Error("This candidate was already reviewed.");
+if(decision==="approve"){tx.set(doc(db,"verified_news",id),{title:data.title,description:data.description||"",url:data.url,source:data.source,sourceHost:data.sourceHost,category:data.category,publishedAt:data.publishedAt||null,verified:true,verifiedAt:serverTimestamp(),reviewedBy:currentUser.uid});}
+tx.update(candidate,{status:decision==="approve"?"approved":"rejected",reviewedAt:serverTimestamp(),reviewedBy:currentUser.uid,editorNote:note.slice(0,500)});
+});
+await addDoc(collection(db,"admin_audit"),{candidateId:id,decision,actorUid:currentUser.uid,createdAt:serverTimestamp()});card.remove();$("count").textContent=Math.max(0,Number.parseInt($("count").textContent)||1)-1+" pending";$("status").textContent="Candidate "+decision+"d.";
+}catch(e){$("status").textContent="Review failed: "+e.message;buttons.forEach(b=>b.disabled=false)}}
+</script>
+</body></html>
