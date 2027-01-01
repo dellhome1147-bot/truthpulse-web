@@ -440,6 +440,20 @@
     footer{align-items:flex-start;flex-direction:column}
   }
 
+  .verified-panel{margin-top:28px;padding:22px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,var(--panel),var(--card))}
+  .verified-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .verified-head h2{margin:3px 0}.verified-kicker{font-size:.72rem;letter-spacing:.14em;font-weight:800;color:var(--success)}
+  .verified-filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+  .category-chip{border-radius:999px;padding:7px 13px}.category-chip.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .market-rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+  .rate-card,.verified-card{background:var(--card);border:1px solid var(--border-soft);border-radius:13px;padding:14px}
+  .rate-card strong{display:block;font-size:1.2rem;margin-top:4px}.rate-label{color:var(--muted);font-size:.82rem}
+  .verified-card{margin:10px 0}.verified-card h3{margin:0 0 7px;font-size:1.05rem}
+  .verified-meta{font-size:.82rem;color:var(--muted);margin:7px 0}
+  .verified-tag{display:inline-block;color:var(--success);font-size:.75rem;font-weight:800;letter-spacing:.04em}
+  .verified-card a{color:var(--accent);overflow-wrap:anywhere}
+  @media(max-width:520px){.market-rates{grid-template-columns:1fr}.verified-panel{padding:15px}}
+
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*:before,*:after{transition:none!important;animation:none!important}
@@ -527,6 +541,29 @@
           </div>
 
           <div id="feedList"></div>
+
+          <section class="verified-panel" aria-labelledby="verifiedHeading">
+            <div class="verified-head">
+              <div>
+                <span class="verified-kicker">EDITORIALLY REVIEWED</span>
+                <h2 id="verifiedHeading">Verified News</h2>
+                <p class="muted">Articles appear here only after an editor approves them.</p>
+              </div>
+              <button type="button" id="verifiedRefresh">Refresh</button>
+            </div>
+            <div class="verified-filters" role="group" aria-label="Verified news categories">
+              <button type="button" class="category-chip active" data-verified-category="All">All</button>
+              <button type="button" class="category-chip" data-verified-category="Sports">Sports</button>
+              <button type="button" class="category-chip" data-verified-category="Business">Business</button>
+              <button type="button" class="category-chip" data-verified-category="Economy">Economy</button>
+              <button type="button" class="category-chip" data-verified-category="Daily">Daily</button>
+            </div>
+            <div id="marketRates" class="market-rates">
+              <p class="muted">Daily market rates load from the configured data provider.</p>
+            </div>
+            <p id="verifiedStatus" class="status" role="status">Loading verified articles…</p>
+            <div id="verifiedList"></div>
+          </section>
         </section>
 
         <section id="uploadTab" class="panel" role="tabpanel" aria-labelledby="t-upload" hidden>
@@ -714,6 +751,8 @@
     };
 
     let posts = [];
+    let verifiedArticles = [];
+    let verifiedCategory = "All";
     let fire = null;
     let points = store.get("points", 3000);
     let family = store.get("family", []);
@@ -1061,7 +1100,109 @@
       renderFeed();
     }
 
-    /* Submit */
+    /* Verified News and market rates */
+    function formatMoney(value, currency) {
+      const number = Number(value);
+      if (!Number.isFinite(number)) return "Unavailable";
+      try {
+        return new Intl.NumberFormat("en-IN", {
+          style: "currency", currency: currency || "INR", maximumFractionDigits: 2
+        }).format(number);
+      } catch {
+        return number.toLocaleString("en-IN") + " " + (currency || "");
+      }
+    }
+
+    function renderMarketRates(data) {
+      const root = $("marketRates");
+      root.replaceChildren();
+      if (!data) {
+        root.append(el("p", "Gold and silver prices are not configured yet. No sample prices are shown.", "muted"));
+        return;
+      }
+      const updated = data.updatedAt?.toDate
+        ? data.updatedAt.toDate().toLocaleString("en-IN")
+        : "Update time unavailable";
+      [["Gold", data.gold], ["Silver", data.silver]].forEach(([label, item]) => {
+        if (!item || !Number.isFinite(Number(item.price))) return;
+        const card = el("div", "", "rate-card");
+        card.append(
+          el("span", label, "rate-label"),
+          el("strong", formatMoney(item.price, item.currency || data.gold?.currency || "INR")),
+          el("span", item.unit || "Unit supplied by provider", "rate-label")
+        );
+        root.append(card);
+      });
+      if (!root.childElementCount) root.append(el("p", "The market provider has not supplied usable prices.", "muted"));
+      root.append(el("p", "Source: " + (data.source || "Provider not specified") + " · Updated: " + updated, "rate-label"));
+    }
+
+    function renderVerifiedNews() {
+      const root = $("verifiedList");
+      root.replaceChildren();
+      const items = verifiedArticles.filter((article) =>
+        article.verified === true &&
+        (verifiedCategory === "All" || article.category === verifiedCategory)
+      );
+      if (!items.length) {
+        root.append(el("p", "No approved articles in this category yet.", "muted"));
+        return;
+      }
+      items.forEach((article) => {
+        const card = el("article", "", "verified-card");
+        card.append(
+          el("span", "✓ VERIFIED", "verified-tag"),
+          el("h3", article.title || "Untitled article"),
+          el("p", article.description || "", "muted"),
+          el("p", (article.source || article.sourceHost || "Publisher") + " · " + (article.category || "Daily"), "verified-meta")
+        );
+        const link = el("a", "Read original article");
+        link.href = article.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        card.append(link);
+        root.append(card);
+      });
+    }
+
+    async function loadVerifiedNews() {
+      $("verifiedStatus").textContent = "Loading approved articles…";
+      try {
+        const { fs, db } = await connect();
+        const [newsSnap, ratesSnap] = await Promise.all([
+          fs.getDocs(fs.query(
+            fs.collection(db, "verified_news"),
+            fs.orderBy("verifiedAt", "desc"),
+            fs.limit(40)
+          )),
+          fs.getDoc(fs.doc(db, "market_rates", "latest"))
+        ]);
+        verifiedArticles = newsSnap.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .filter((item) => item.verified === true);
+        renderVerifiedNews();
+        $("verifiedStatus").textContent = verifiedArticles.length
+          ? verifiedArticles.length + " approved article(s)."
+          : "No approved articles published yet.";
+        renderMarketRates(ratesSnap.exists() ? ratesSnap.data() : null);
+      } catch (error) {
+        console.error("Verified news load failed:", error);
+        $("verifiedStatus").textContent = "Could not load verified news. Check Firebase setup and refresh.";
+        renderMarketRates(null);
+      }
+    }
+
+    document.querySelectorAll("[data-verified-category]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        verifiedCategory = chip.dataset.verifiedCategory;
+        document.querySelectorAll("[data-verified-category]").forEach((item) =>
+          item.classList.toggle("active", item === chip)
+        );
+        renderVerifiedNews();
+      });
+    });
+    $("verifiedRefresh").addEventListener("click", loadVerifiedNews);
+
+        /* Submit */
 
     function updateCount() {
       $("charCount").textContent =
@@ -1372,6 +1513,7 @@
 
     celebrate();
     loadPosts();
+    loadVerifiedNews();
   </script>
 </body>
 </html>
