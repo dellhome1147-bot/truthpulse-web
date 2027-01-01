@@ -1,0 +1,24 @@
+name: Grant TruthPulse admin access
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: Email address of an existing Firebase Authentication user
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  grant-admin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix functions --omit=dev
+      - name: Grant admin custom claim
+        env:
+          FIREBASE_SERVICE_ACCOUNT: \${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          ADMIN_EMAIL: \${{ inputs.email }}
+        run: node functions/scripts/set-admin.js "$ADMIN_EMAIL"
