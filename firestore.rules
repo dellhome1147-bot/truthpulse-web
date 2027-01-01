@@ -5,7 +5,6 @@ service cloud.firestore {
       return request.auth != null && request.auth.token.admin == true;
     }
 
-    // Community submissions remain public, but writes are validated.
     match /news_posts/{postId} {
       allow read: if true;
       allow create: if request.resource.data.keys().hasOnly([
@@ -19,25 +18,42 @@ service cloud.firestore {
         && request.resource.data.date is string
         && request.resource.data.createdAt == request.time
         && (!('image' in request.resource.data)
-          || (request.resource.data.image is string
-            && request.resource.data.image.size() <= 200000));
+          || (request.resource.data.image is string && request.resource.data.image.size() <= 200000));
       allow update, delete: if isAdmin();
     }
 
-    // Public can read only editor-approved news. No client writes.
     match /verified_news/{articleId} {
       allow read: if true;
-      allow write: if false;
+      allow create, update, delete: if isAdmin()
+        && request.resource.data.verified == true
+        && request.resource.data.keys().hasOnly([
+          'title','description','url','source','sourceHost','category',
+          'publishedAt','verified','verifiedAt','reviewedBy'
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.url is string
+        && request.resource.data.url.matches('https://.*')
+        && request.resource.data.category in ['Sports','Business','Economy','Daily'];
     }
 
-    // Pending candidates and audit records are private to administrators.
     match /review_queue/{candidateId} {
-      allow read, write: if isAdmin();
+      allow read: if isAdmin();
+      allow create, delete: if false;
+      allow update: if isAdmin()
+        && resource.data.status == 'pending'
+        && request.resource.data.status in ['approved','rejected']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status','reviewedAt','reviewedBy','editorNote'
+        ]);
     }
 
     match /admin_audit/{auditId} {
       allow read: if isAdmin();
-      allow write: if false;
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['candidateId','decision','actorUid','createdAt'])
+        && request.resource.data.actorUid == request.auth.uid
+        && request.resource.data.decision in ['approve','reject'];
+      allow update, delete: if false;
     }
 
     match /market_rates/{documentId} {
